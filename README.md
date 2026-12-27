@@ -1,4 +1,4 @@
-# Week 05: Event-Registration REST API with Validation
+# Week 04: Event-Registration REST API with Validation
 
 ## Requirements
 - Node.js 18 or later (tested on v22.24.0). No npm packages.
