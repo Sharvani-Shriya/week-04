@@ -1,0 +1,68 @@
+PASS  valid create
+      expected 201, got 201
+      body: {"data":{"id":"e39a3cd0-6918-4e0e-a775-036f75581764","attendeeName":"Asha Rao","eventCode":"TECH-2026","attended":false}}
+PASS  get collection
+      expected 200, got 200
+      body: {"data":[{"id":"e39a3cd0-6918-4e0e-a775-036f75581764","attendeeName":"Asha Rao","eventCode":"TECH-2026","attended":false}],"total":1,"limit":10,"offset":0}
+PASS  get detail
+      expected 200, got 200
+      body: {"data":{"id":"e39a3cd0-6918-4e0e-a775-036f75581764","attendeeName":"Asha Rao","eventCode":"TECH-2026","attended":false}}
+PASS  patch attendance
+      expected 200, got 200
+      body: {"data":{"id":"e39a3cd0-6918-4e0e-a775-036f75581764","attendeeName":"Asha Rao","eventCode":"TECH-2026","attended":true}}
+PASS  filter attended=true
+      expected 200, got 200
+      body: {"data":[{"id":"e39a3cd0-6918-4e0e-a775-036f75581764","attendeeName":"Asha Rao","eventCode":"TECH-2026","attended":true}],"total":1,"limit":10,"offset":0}
+PASS  filter attended=false
+      expected 200, got 200
+      body: {"data":[],"total":0,"limit":10,"offset":0}
+PASS  invalid JSON
+      expected 400, got 400
+      body: {"error":{"code":"INVALID_JSON","message":"Request body is not valid JSON","details":[]}}
+PASS  wrong field type
+      expected 400, got 400
+      body: {"error":{"code":"VALIDATION_ERROR","message":"Request validation failed","details":[{"field":"attended","message":"must be a boolean"}]}}
+PASS  unknown field
+      expected 400, got 400
+      body: {"error":{"code":"VALIDATION_ERROR","message":"Request validation failed","details":[{"field":"admin","message":"unknown field"}]}}
+PASS  client-supplied id
+      expected 400, got 400
+      body: {"error":{"code":"VALIDATION_ERROR","message":"Request validation failed","details":[{"field":"id","message":"unknown field"}]}}
+PASS  bad event code
+      expected 400, got 400
+      body: {"error":{"code":"VALIDATION_ERROR","message":"Request validation failed","details":[{"field":"eventCode","message":"must be 2-5 uppercase letters, a hyphen and 4 digits"}]}}
+PASS  name too long
+      expected 400, got 400
+      body: {"error":{"code":"VALIDATION_ERROR","message":"Request validation failed","details":[{"field":"attendeeName","message":"must be 1-80 characters"}]}}
+PASS  empty patch
+      expected 400, got 400
+      body: {"error":{"code":"VALIDATION_ERROR","message":"Request validation failed","details":[{"field":"body","message":"must contain at least one field"}]}}
+PASS  wrong content type
+      expected 415, got 415
+      body: {"error":{"code":"UNSUPPORTED_MEDIA_TYPE","message":"Content-Type must be application/json","details":[]}}
+PASS  body too large
+      expected 413, got 413
+      body: {"error":{"code":"PAYLOAD_TOO_LARGE","message":"Request body exceeds 10 KB","details":[]}}
+PASS  limit out of range
+      expected 400, got 400
+      body: {"error":{"code":"VALIDATION_ERROR","message":"Request validation failed","details":[{"field":"limit","message":"must be an integer from 1 to 50"}]}}
+PASS  missing ID (unknown record)
+      expected 404, got 404
+      body: {"error":{"code":"NOT_FOUND","message":"Registration not found","details":[]}}
+PASS  missing ID (PATCH without ID)
+      expected 405, got 405
+      body: {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method not allowed","details":[]}}
+PASS  failed requests changed nothing
+      expected 200, got 200
+      body: {"data":{"id":"e39a3cd0-6918-4e0e-a775-036f75581764","attendeeName":"Asha Rao","eventCode":"TECH-2026","attended":true}}
+PASS  delete (first)
+      expected 204, got 204
+      body: 
+PASS  delete (second)
+      expected 404, got 404
+      body: {"error":{"code":"NOT_FOUND","message":"Registration not found","details":[]}}
+PASS  get after delete
+      expected 404, got 404
+      body: {"error":{"code":"NOT_FOUND","message":"Registration not found","details":[]}}
+
+Passed: 22  Failed: 0

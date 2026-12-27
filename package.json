@@ -1,0 +1,12 @@
+{
+  "name": "event-registration-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "In-memory event-registration REST API with strict validation",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "bash tests/api-tests.sh"
+  },
+  "engines": { "node": ">=18" }
+}
